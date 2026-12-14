@@ -1,8 +1,8 @@
 # Labre pour Node.js
 
-**Alpha 0.1.0-alpha.1**. Le contrat peut évoluer avant la version stable. Le paquet se construit depuis les sources.
+**Alpha 0.1.0-alpha.2**. Le contrat peut évoluer avant la version stable. Le paquet se construit depuis les sources.
 
-Node.js 20+ en ESM, avec déclarations TypeScript et sans dépendance d’exécution. Depuis le dépôt, lancez `npm ci` puis `npm pack`. Dans le projet consommateur, installez l’archive avec `npm install ./formicoidea-labre-client-0.1.0-alpha.1.tgz`.
+Node.js 20+ en ESM, avec déclarations TypeScript et sans dépendance d’exécution. Depuis le dépôt, lancez `npm ci` puis `npm pack`. Dans le projet consommateur, installez l’archive avec `npm install ./formicoidea-labre-client-0.1.0-alpha.2.tgz`.
 
 Définissez `LABRE_BASE_URL` avec l’origine HTTPS de confiance du connecteur, sans chemin ni `/v1`. En local, vous pouvez utiliser `http://127.0.0.1:5176`. Les clients refusent les redirections. Gardez `LABRE_TOKEN` côté serveur et fournissez le jeton personnel ou le jeton d’accès OAuth sans le préfixe `Bearer`.
 

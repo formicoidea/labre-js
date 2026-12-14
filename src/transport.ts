@@ -59,16 +59,17 @@ export class Transport {
   protected async request(
     method: string,
     path: string,
-    id: string | undefined,
+    ids: readonly string[],
     params: Params
   ): Promise<Params> {
-    if (
-      path.includes(':id') &&
-      (typeof id !== 'string' || !id || id === '.' || id === '..')
-    )
-      throw TypeError('Invalid id');
+    let index = 0;
     const url = new URL(
-      path.replace(':id', encodeURIComponent(id ?? '')),
+      path.replace(/:\w+/g, () => {
+        const id = ids[index++];
+        if (typeof id !== 'string' || !id || id === '.' || id === '..')
+          throw TypeError('Invalid id');
+        return encodeURIComponent(id);
+      }),
       this.#origin
     );
     if (url.origin !== this.#origin || !url.pathname.startsWith('/v1/'))
@@ -144,12 +145,12 @@ export class Transport {
   protected async *paginate(
     method: string,
     path: string,
-    id: string | undefined,
+    ids: readonly string[],
     params: Params
   ): AsyncGenerator<Params> {
     const seen = new Set([params.cursor]);
     while (true) {
-      const page = await this.request(method, path, id, params);
+      const page = await this.request(method, path, ids, params);
       const cursor = page.nextCursor;
       yield page;
       if (cursor == null) return;

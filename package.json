@@ -1,6 +1,6 @@
 {
   "name": "@formicoidea/labre-client",
-  "version": "0.1.0-alpha.1",
+  "version": "0.1.0-alpha.2",
   "type": "module",
   "description": "Labre REST v1 client for Node.js",
   "repository": "github:formicoidea/labre-js",

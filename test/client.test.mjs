@@ -40,6 +40,31 @@ test('repeated keys and booleans', async t => {
   assert.equal(calls[1][1], '/v1/search?q=a+b&title_only=false');
 });
 
+test('nested identifiers are separate segments and source cursors stay opaque', async t => {
+  const { client, calls } = await setup(t, [
+    [200, {}],
+    [200, {}],
+    [200, { nextCursor: 'next ?+/=' }],
+    [200, {}],
+  ]);
+  await client.getWorkspaceUser('a/b', 'u?1');
+  await client.readBlock('page', 'b/#');
+  assert.equal(calls[0][1], '/v1/workspaces/a%2Fb/users/u%3F1');
+  assert.equal(calls[1][1], '/v1/pages/page/blocks/b%2F%23');
+  await assert.rejects(client.readBlock('page', '..'), TypeError);
+  for await (const batch of client.iterQuerySource('s', {
+    baseId: 'b',
+    limit: 1,
+  }))
+    assert.ok(batch);
+  assert.equal(calls[3][1], '/v1/sources/s/query');
+  assert.deepEqual(JSON.parse(calls[3][3]), {
+    baseId: 'b',
+    limit: 1,
+    cursor: 'next ?+/=',
+  });
+});
+
 test('pagination sends the opaque cursor in JSON and escapes ids', async t => {
   const { client, calls } = await setup(t, [
     [200, { nextCursor: 'a/+' }],
