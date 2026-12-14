@@ -1,0 +1,32 @@
+{
+  "name": "@formicoidea/labre-client",
+  "version": "0.1.0-alpha.1",
+  "type": "module",
+  "description": "Labre REST v1 client for Node.js",
+  "repository": "github:formicoidea/labre-js",
+  "engines": {
+    "node": ">=20"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "ROUTES.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc",
+    "prepack": "npm run build",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "smoke": "npm run build && node test/smoke.mjs"
+  },
+  "devDependencies": {
+    "typescript": "~5.9.3"
+  }
+}
