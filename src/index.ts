@@ -31,6 +31,20 @@ export class LabreClient extends Transport {
   setWorkspaceProperty(params: Params = {}) {
     return this.request('POST', '/v1/workspace/properties', [], params);
   }
+  listFeatured(id: string, params: Params = {}) {
+    return this.request('GET', '/v1/pages/:id/featured', [id], params);
+  }
+  featureBlocks(id: string, params: Params = {}) {
+    return this.request('POST', '/v1/pages/:id/featured', [id], params);
+  }
+  resolveReference(id: string, params: Params = {}) {
+    return this.request(
+      'POST',
+      '/v1/pages/:id/references/resolve',
+      [id],
+      params
+    );
+  }
   search(params: Params = {}) {
     return this.request('GET', '/v1/search', [], params);
   }
@@ -45,6 +59,12 @@ export class LabreClient extends Transport {
   }
   createPage(params: Params = {}) {
     return this.request('POST', '/v1/pages', [], params);
+  }
+  readDashboard(id: string, params: Params = {}) {
+    return this.request('GET', '/v1/dashboards/:id', [id], params);
+  }
+  createDashboard(params: Params = {}) {
+    return this.request('POST', '/v1/dashboards', [], params);
   }
   readPage(id: string, params: Params = {}) {
     return this.request('GET', '/v1/pages/:id', [id], params);
@@ -71,6 +91,9 @@ export class LabreClient extends Transport {
       [id, blockId],
       params
     );
+  }
+  removeFeaturedBlocks(id: string, params: Params = {}) {
+    return this.request('POST', '/v1/pages/:id/featured/remove', [id], params);
   }
   addEmbed(id: string, params: Params = {}) {
     return this.request('POST', '/v1/pages/:id/embeds', [id], params);
@@ -99,6 +122,58 @@ export class LabreClient extends Transport {
   export(id: string, params: Params = {}) {
     return this.request('GET', '/v1/export/:id', [id], params);
   }
+  listSourceReadings(id: string, params: Params = {}) {
+    return this.request(
+      'GET',
+      '/v1/sources/:id/readings/periods',
+      [id],
+      params
+    );
+  }
+  readSourceReading(id: string, params: Params = {}) {
+    return this.request('GET', '/v1/sources/:id/readings/rows', [id], params);
+  }
+  compareSourceReadings(id: string, params: Params = {}) {
+    return this.request(
+      'GET',
+      '/v1/sources/:id/readings/compare',
+      [id],
+      params
+    );
+  }
+  configureSourceReadings(id: string, params: Params = {}) {
+    return this.request(
+      'POST',
+      '/v1/sources/:id/readings/configure',
+      [id],
+      params
+    );
+  }
+  addSourceReadingRow(id: string, params: Params = {}) {
+    return this.request(
+      'POST',
+      '/v1/sources/:id/readings/add-row',
+      [id],
+      params
+    );
+  }
+  setSourceReadingValue(id: string, params: Params = {}) {
+    return this.request('POST', '/v1/sources/:id/readings/value', [id], params);
+  }
+  trackSourceReadingProperty(id: string, params: Params = {}) {
+    return this.request('POST', '/v1/sources/:id/readings/track', [id], params);
+  }
+  setSourceReadingsEnabled(id: string, params: Params = {}) {
+    return this.request(
+      'POST',
+      '/v1/sources/:id/readings/enabled',
+      [id],
+      params
+    );
+  }
+  setSourceReadingStep(id: string, params: Params = {}) {
+    return this.request('POST', '/v1/sources/:id/readings/step', [id], params);
+  }
   listSources(params: Params = {}) {
     return this.request('GET', '/v1/sources', [], params);
   }
@@ -113,6 +188,24 @@ export class LabreClient extends Transport {
   }
   iterQuerySource(id: string, params: Params = {}) {
     return this.paginate('POST', '/v1/sources/:id/query', [id], params);
+  }
+  describeSourceReadings(id: string, params: Params = {}) {
+    return this.request('GET', '/v1/sources/:id/readings', [id], params);
+  }
+  createSourceReading(id: string, params: Params = {}) {
+    return this.request('POST', '/v1/sources/:id/readings', [id], params);
+  }
+  calculateBaseView(id: string, params: Params = {}) {
+    return this.request('POST', '/v1/bases/:id/calculate', [id], params);
+  }
+  readBaseChart(id: string, params: Params = {}) {
+    return this.request('POST', '/v1/bases/:id/chart', [id], params);
+  }
+  readBaseFeed(id: string, params: Params = {}) {
+    return this.request('POST', '/v1/bases/:id/feed', [id], params);
+  }
+  iterReadBaseFeed(id: string, params: Params = {}) {
+    return this.paginate('POST', '/v1/bases/:id/feed', [id], params);
   }
   readBase(id: string, params: Params = {}) {
     return this.request('GET', '/v1/bases/:id', [id], params);
@@ -146,6 +239,17 @@ export class LabreClient extends Transport {
   }
   setBaseView(id: string, params: Params = {}) {
     return this.request('POST', '/v1/bases/:id/views', [id], params);
+  }
+  featureFrame(id: string, params: Params = {}) {
+    return this.request('POST', '/v1/canvases/:id/featured', [id], params);
+  }
+  removeFeaturedFrame(id: string, params: Params = {}) {
+    return this.request(
+      'POST',
+      '/v1/canvases/:id/featured/remove',
+      [id],
+      params
+    );
   }
   readCanvas(id: string, params: Params = {}) {
     return this.request('GET', '/v1/canvases/:id', [id], params);
